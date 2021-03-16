@@ -11,6 +11,7 @@
   - [Relation](https://github.com/Proxymiity/MangaDex.py/wiki/Relation)
   - [User](https://github.com/Proxymiity/MangaDex.py/wiki/User)
 - Resources
-  - [Follow Types](https://github.com/Proxymiity/MangaDex.py/wiki/Types#Follow-Type)
-  - [Hentai Modes](https://github.com/Proxymiity/MangaDex.py/wiki/Types#Hentai-Mode)
+  - [Types](https://github.com/Proxymiity/MangaDex.py/wiki/Types)
+    - [Follow Types](https://github.com/Proxymiity/MangaDex.py/wiki/Types#Follow-Type)
+    - [Hentai Modes](https://github.com/Proxymiity/MangaDex.py/wiki/Types#Hentai-Mode)
   - [About Servers (md@h/pages)](https://github.com/Proxymiity/MangaDex.py/wiki/Servers)
