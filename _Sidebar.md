@@ -16,3 +16,5 @@
     - [Hentai Modes](https://github.com/Proxymiity/MangaDex.py/wiki/Types#Hentai-Mode)
     - [Relation Types](https://github.com/Proxymiity/MangaDex.py/wiki/Types#Relation-Type)
   - [About Servers (md@h/pages)](https://github.com/Proxymiity/MangaDex.py/wiki/Servers)
+- Tools
+  - [Downloader](https://github.com/Proxymiity/MangaDex.py/wiki/Downloader)
