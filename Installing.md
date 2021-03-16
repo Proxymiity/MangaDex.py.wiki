@@ -14,4 +14,5 @@ If your internet connection isn't working, you can install this using the .whl f
 If all the methods above aren't working, then you can download the raw package.
 1. Download the latest .tar.gz on the [Releases page](https://github.com/Proxymiity/MangaDex.py/releases/latest) and untar it.
 2. Inside the `MangaDex.py-x.y.z` folder, copy the `MangaDexPy` folder to the root of your project directory.
-3. Try to import it using `import MangaDexPy`
+3. Install [Requests](https://github.com/psf/requests/tree/master/requests)
+4. Try to import it using `import MangaDexPy`
