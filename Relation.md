@@ -11,10 +11,7 @@ Yields:
   The name of the related Manga.
 <a name="Relation.type"></a>
 - `type` str  
-  The type of relation the targeted Manga has with the parent Manga class of this Relation.
+  The [type of relation](https://github.com/Proxymiity/MangaDex.py/wiki/Types#Relation-Type) the targeted Manga has with the parent Manga class of this Relation.
 <a name="Relation.hentai"></a>
 - `hentai` bool  
   Whether or not the targeted Manga is a hentai.
-
-### Relation types
-`prequel`, `sequel`, `adaptation`, `spin_off`, `side_story`, `main`, `alternate`, `doujinshi`, `based`, `colored`, `monochrome`, `shared_universe`, `same_franchise`, `pre_serialization`, `serialization`
