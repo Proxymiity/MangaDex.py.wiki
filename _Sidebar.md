@@ -1,5 +1,5 @@
+- [Home](https://github.com/Proxymiity/MangaDex.py/wiki/Home)
 - Getting Started
-  - [Home](https://github.com/Proxymiity/MangaDex.py/wiki/Home)
   - [Installing](https://github.com/Proxymiity/MangaDex.py/wiki/Installing)
   - [Examples](https://github.com/Proxymiity/MangaDex.py/wiki/Examples)
 - API Reference
