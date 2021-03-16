@@ -25,7 +25,7 @@ These are the page filenames as they are stored on MD@H clients. To retrieve a p
 >>> chapter.format_url("1-3a604117709612f29d1a2d21612822f676bcb38a4f378e73fec2c7f1298afac4.jpg")
 'https://agrfaez4v18ee.rmhkd98sb0x3y.mangadex.network:443/Pgx5XF_-KmSobNizAJay9CRTHUaK3nH2VPnM4gFCu7mtib8YThA7EkGlfSTquIFsVGMemzXSTL5lNY4B5sLWClLakIt9qPKJhXD6l8tcUGR30u0TB7YxcdxWvIEMMxCz00g3gGgzxjKdfZAoPJQzz6a4QvygcRR7Rs7X46vNa0J4a8D00081dQPF-WF5Aezd7XejgvRs67x950jcGNl0rnphp8Mmcg/data/7d68dbe3f684dc4c1a68d98179037aa6/1-3a604117709612f29d1a2d21612822f676bcb38a4f378e73fec2c7f1298afac4.jpg'
 ````
-This URLs will lead you to the page:
+These URLs will lead you to the page:
 ![url test demo](https://api.proxymiity.fr/github/Proxymiity/MangaDex.py/wiki_mdah1.png)
 
 However, **you need to take this into consideration** when using the pages system:
