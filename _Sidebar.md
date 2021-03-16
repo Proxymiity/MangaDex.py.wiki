@@ -1,0 +1,16 @@
+- Getting Started
+  - [Home](https://github.com/Proxymiity/MangaDex.py/wiki/Home)
+  - [Installing](https://github.com/Proxymiity/MangaDex.py/wiki/Installing)
+  - [Examples](https://github.com/Proxymiity/MangaDex.py/wiki/Examples)
+- API Reference
+  - [MangaDex](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex)
+  - [Chapter](https://github.com/Proxymiity/MangaDex.py/wiki/Chapter)
+  - [Group](https://github.com/Proxymiity/MangaDex.py/wiki/Group)
+  - [Manga](https://github.com/Proxymiity/MangaDex.py/wiki/Manga)
+  - [Partial](https://github.com/Proxymiity/MangaDex.py/wiki/Partial)
+  - [Relation](https://github.com/Proxymiity/MangaDex.py/wiki/Relation)
+  - [User](https://github.com/Proxymiity/MangaDex.py/wiki/User)
+- Resources
+  - [Follow Types](https://github.com/Proxymiity/MangaDex.py/wiki/Types#Follow-Type)
+  - [Hentai Modes](https://github.com/Proxymiity/MangaDex.py/wiki/Types#Hentai-Mode)
+  - [About Servers (md@h/pages)](https://github.com/Proxymiity/MangaDex.py/wiki/Servers)
