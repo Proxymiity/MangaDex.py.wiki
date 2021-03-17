@@ -11,7 +11,7 @@ Yields:
   The username of the User.
 <a name="User.level_id"></a>
 - `level_id` int  
-  The rank of the User.
+  [The rank of the User.](https://github.com/Proxymiity/MangaDex.py/wiki/Types#User-Rank)
 <a name="User.joined"></a>
 - `joined` int  
   The timestamp the User joined MangaDex at.
