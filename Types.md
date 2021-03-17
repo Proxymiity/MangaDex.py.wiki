@@ -37,3 +37,18 @@ A relation type puts a name on a link between two Mangas. Here's how MangaDex cl
 *Manga, here, refers to the object the Relation is inherited from.  
 Please think in your head: "This Manga has a [Relation.type](https://github.com/Proxymiity/MangaDex.py/wiki/Relation#Relation.type). The name of that Relation.type is [Relation.name](https://github.com/Proxymiity/MangaDex.py/wiki/Relation#Relation.name)"  
 e.g. "Fate/kaleid liner PRISMA☆ILLYA has a sequel. The name of that sequel is Fate/kaleid liner PRISMA☆ILLYA 2wei!"*
+
+***
+
+<a name="User-Rank"></a>
+### User Ranks
+User ranks are returned in [`User.level_id`](https://github.com/Proxymiity/MangaDex.py/wiki/User#User.level_id).  
+*level_ids aren't documented anywhere. This will be updated based on what I find using the API.*
+- `0`: Banned from the website
+- `3`: User
+- `5`: Group Leader
+- `6`: Power Uploader (uploaded more than 500 chapters)
+- `9`: VIP
+- `12`: Moderator
+- `15`: Developer
+- `16`: Administrator
