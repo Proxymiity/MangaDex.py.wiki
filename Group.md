@@ -16,10 +16,10 @@ Yields:
 - `language` str  
   The group's language.
 <a name="Group.leader"></a>
-- `leader` Dict{"id": int, "name": str}  
+- `leader` [`PartialUser`](https://github.com/Proxymiity/MangaDex.py/wiki/Partial#PartialUser)  
   The group's leader.
 <a name="Group.members"></a>
-- `members` DictArray[{"id": int, "name": str}, ...]  
+- `members` Array[[`PartialUser`](https://github.com/Proxymiity/MangaDex.py/wiki/Partial#PartialUser), ...]  
   Group members.
 <a name="Group.desc"></a>
 - `desc` str  
