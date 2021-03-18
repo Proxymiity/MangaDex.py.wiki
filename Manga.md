@@ -79,9 +79,29 @@ Calls:
 <a name="Manga.get_tags"></a>
 - `get_tags()`  
   _Retrieves the Manga's tags_  
-  Returns: `DictArray[{tag data}, ...]` containing the page URL
+  Returns: Array[[`MangaTag`](https://github.com/Proxymiity/MangaDex.py/wiki/Manga#MangaTag), ...] containing the page URL
 
 <a name="Manga.get_covers"></a>
 - `get_covers()`  
   _Retrieves the Manga's covers_  
   Returns: `DictArray[{"volume": int, "url": str}, ...]` containing the cover volume and URL
+
+***
+
+<a name="MangaTag"></a>
+### `MangaDexPy.MangaTag`
+_Represents a MangaDex Manga Tag. This can be retrieved using [`Manga.get_tags()`](https://github.com/Proxymiity/MangaDex.py/wiki/Manga#Manga.get_tags)_  
+
+Yields:
+<a name="MangaTag.id"></a>
+- `id` int  
+  The ID of the Tag.
+<a name="MangaTag.name"></a>
+- `name` str  
+  The name of the Tag.
+<a name="MangaTag.type"></a>
+- `type` str  
+  The type of Tag. Can be `Format`, `Genre`, `Theme` or `Content`.
+<a name="MangaTag.desc"></a>
+- `desc` str  
+  This Tag's description. Can be null if the API doesn't have a description for this Tag.
