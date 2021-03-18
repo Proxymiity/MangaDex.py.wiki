@@ -84,4 +84,4 @@ Calls:
 <a name="Manga.get_covers"></a>
 - `get_covers()`  
   _Retrieves the Manga's covers_  
-  Returns: `DictArray[{cover data}, ...]` containing the page URL
+  Returns: `DictArray[{"volume": int, "url": str}, ...]` containing the cover volume and URL
