@@ -4,6 +4,7 @@
   - [Examples](https://github.com/Proxymiity/MangaDex.py/wiki/Examples)
 - API Reference
   - [MangaDex](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex)
+    - [APIError](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError)
   - [Chapter](https://github.com/Proxymiity/MangaDex.py/wiki/Chapter)
   - [Group](https://github.com/Proxymiity/MangaDex.py/wiki/Group)
   - [Manga](https://github.com/Proxymiity/MangaDex.py/wiki/Manga)

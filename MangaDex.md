@@ -31,7 +31,7 @@ Returns: Nothing
 _Gets a manga with the specified ID._  
 
 Returns: [`Manga`](https://github.com/Proxymiity/MangaDex.py/wiki/Manga#Manga)  
-Raises: `APIError`  
+Raises: [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError)  
 Arguments:
 - `id_`: The ID of the Manga
 - `full`: Whether or not to populate [`Manga.chapters`](https://github.com/Proxymiity/MangaDex.py/wiki/Manga#Manga.chapters)
@@ -43,7 +43,7 @@ Arguments:
 _Gets a chapter with the specified ID._  
 
 Returns: [`Chapter`](https://github.com/Proxymiity/MangaDex.py/wiki/Chapter#Chapter)  
-Raises: `APIError`  
+Raises: [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError)  
 Arguments:
 - `id_`: The ID of the Chapter
 - `low_quality`: Whether or not to use low quality images in [`Chapter.pages`](https://github.com/Proxymiity/MangaDex.py/wiki/Chapter#Chapter.pages), default: False
@@ -56,7 +56,7 @@ Arguments:
 _Gets a group with the specified ID._  
 
 Returns: [`Group`](https://github.com/Proxymiity/MangaDex.py/wiki/Group#Group)  
-Raises: `APIError`  
+Raises: [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError)  
 Arguments:
 - `id_`: The ID of the Group
 - `full`: Whether or not to populate [`Group.chapters_uploaded`](https://github.com/Proxymiity/MangaDex.py/wiki/Group#Group.chapters_uploaded) and [`Group.collabs`](https://github.com/Proxymiity/MangaDex.py/wiki/Group#Group.collabs)
@@ -68,7 +68,7 @@ Arguments:
 _Gets an user with the specified ID._  
 
 Returns: [`User`](https://github.com/Proxymiity/MangaDex.py/wiki/User#User)  
-Raises: `APIError`  
+Raises: [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError)  
 Arguments:
 - `id_`: The ID of the User. Use `0` to select the User currently logged in.
 - `full`: Whether or not to populate [`User.chapters_uploaded`](https://github.com/Proxymiity/MangaDex.py/wiki/User#User.chapters_uploaded) and [`User.groups`](https://github.com/Proxymiity/MangaDex.py/wiki/User#User.groups)
@@ -82,7 +82,7 @@ Note: Permissions are enforced when using this call._
 **You must be logged in to use this call.**  
 
 Returns: [`UserSettings`](https://github.com/Proxymiity/MangaDex.py/wiki/User#UserSettings)  
-Raises: `APIError`  
+Raises: [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError)  
 Arguments:
 - `id_`: The ID of the User. Use `0` to select the User currently logged in.
 
@@ -95,7 +95,7 @@ Note: Permissions are enforced when using this call._
 **You must be logged in to use this call.**  
 
 Returns: Array[[`UserFollow`](https://github.com/Proxymiity/MangaDex.py/wiki/User#UserFollow), ...]  
-Raises: `APIError`  
+Raises: [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError)  
 Arguments:
 - `id_`: The ID of the User. Use `0` to select the User currently logged in.
 - `follow_type`: The [type of follow](https://github.com/Proxymiity/MangaDex.py/wiki/Types#Follow-Type) to get. 0 shows the entire list, regardless of the manga follow type.
@@ -110,7 +110,7 @@ Note: Permissions are enforced when using this call._
 **You must be logged in to use this call.**  
 
 Returns: Array[[`UserUpdate`](https://github.com/Proxymiity/MangaDex.py/wiki/User#UserUpdate), ...]  
-Raises: `APIError`  
+Raises: [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError)  
 Arguments:
 - `id_`: The ID of the User. Use `0` to select the User currently logged in.
 - `follow_type`: The [type of follow](https://github.com/Proxymiity/MangaDex.py/wiki/Types#Follow-Type) to get. 0 shows the entire list, regardless of the manga follow type.
@@ -127,7 +127,7 @@ Note: Permissions are enforced when using this call._
 **You must be logged in to use this call.**  
 
 Returns: Dict{manga_id: rating, ...}  
-Raises: `APIError`  
+Raises: [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError)  
 Arguments:
 - `id_`: The ID of the User. Use `0` to select the User currently logged in.
 
@@ -139,7 +139,7 @@ _Gets an user's manga from their list._
 **You must be logged in to use this call.**  
 
 Returns: [`UserFollow`](https://github.com/Proxymiity/MangaDex.py/wiki/User#UserFollow)  
-Raises: `APIError`  
+Raises: [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError)  
 Arguments:
 - `id_`: The ID of the Manga.
 - `uid`: The ID of the User. Use `0` to select the User currently logged in.
@@ -152,8 +152,22 @@ _Sets chapters read or unread. The user must have the manga in its MDList._
 **You must be logged in to use this call.**  
 
 Returns: `True` if successful.  
-Raises: `APIError`  
+Raises: [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError)  
 Arguments:
 - `mangas`: A list with the IDs of the mangas you want to set.
 - `read`: True means set mangas as read, False means set them as unread.
 - `id_`: The ID of the User. Use `0` to select the User currently logged in.
+
+***
+
+<a name="APIError"></a>
+### `MangaDexPy.APIError`
+Represents an API Error.
+
+Yields:
+<a name="APIError.code"></a>
+- `code` int  
+  The HTTP code returned by the request made to the API.
+<a name="APIError.data"></a>
+- `data` Dict{"code": int, "status": str, "message": str}  
+  The JSON data of what happened, if not a `5xx` error.
