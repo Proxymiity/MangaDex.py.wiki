@@ -50,9 +50,23 @@ Yields:
 _Represents a Partial MangaDex Group. (This is a group, but only with the id/name in it.)_  
 
 Yields:
-<a name="Group.id"></a>
+<a name="PartialGroup.id"></a>
 - `id` int  
   The ID of the Group.
-<a name="Group.name"></a>
+<a name="PartialGroup.name"></a>
 - `name` str  
   The name of the Group.
+
+***
+
+<a name="PartialUser"></a>
+### `MangaDexPy.PartialUser`
+_Represents a Partial MangaDex User. (This is an user, but only with the id/username in it.)_  
+
+Yields:
+<a name="PartialUser.id"></a>
+- `id` int  
+  The ID of the User.
+<a name="PartialUser.name"></a>
+- `username` str  
+  The name of the User.
