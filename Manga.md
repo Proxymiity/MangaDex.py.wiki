@@ -71,7 +71,7 @@ Yields:
   Returns the list of chapters that are associated with this Manga.
   _This is only populated when the manga is retrieved with `full=True`._
 <a name="Manga.groups"></a>
-- `groups` [`PartialGroup`](https://github.com/Proxymiity/MangaDex.py/wiki/Partial#PartialGroup), ...  
+- `groups` Array[[`PartialGroup`](https://github.com/Proxymiity/MangaDex.py/wiki/Partial#PartialGroup), ...]  
   Returns the list of groups that have uploaded to this Manga.
   _This is only populated when the manga is retrieved with `full=True`._
 
