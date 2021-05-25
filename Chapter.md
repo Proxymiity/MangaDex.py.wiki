@@ -4,17 +4,8 @@ _Represents a MangaDex Chapter._
 
 Yields:
 <a name="Chapter.id"></a>
-- `id` int  
-  The ID of the Chapter.
-<a name="Chapter.hash"></a>
-- `hash` str  
-  The hash of the Chapter.
-<a name="Chapter.manga_id"></a>
-- `manga_id` int  
-  The ID of the associated Manga.
-<a name="Chapter.manga_title"></a>
-- `manga_title` str  
-  The title of the associated Manga.
+- `id` str  
+  The UUID of the Chapter.
 <a name="Chapter.volume"></a>
 - `volume` str  
   The volume this Chapter is in.
@@ -27,56 +18,40 @@ Yields:
 <a name="Chapter.language"></a>
 - `language` str  
   The language of this Chapter.
-<a name="Chapter.groups"></a>
-- `groups` Array[[`PartialGroup`](https://github.com/Proxymiity/MangaDex.py/wiki/Partial#PartialGroup), ...]  
-  The group/Groups that published this chapter.
-<a name="Chapter.uploader"></a>
-- `uploader` int  
-  The uploader of this Chapter.
-<a name="Chapter.timestamp"></a>
-- `timestamp` int  
-  The timestamp this chapter has been uploaded at.
-<a name="Chapter.thread_id"></a>
-- `thread_id` int  
-  The ID of the thread associated with this Chapter.
-<a name="Chapter.views"></a>
-- `views` int  
-  The number of views for this Chapter.
+<a name="Chapter.hash"></a>
+- `hash` str  
+  The hash of the Chapter.
 <a name="Chapter.pages"></a>
 - `pages` Array[str, ...]  
-  The pages names used by MD@H clients.
+  Page files used by MD@H clients.
   _[more info](https://github.com/Proxymiity/MangaDex.py/wiki/Servers)_
-<a name="Chapter.server"></a>
-- `server` str  
-  The URL of the primary MD@H client.
+<a name="Chapter.pages_redux"></a>
+- `pages_redux` Array[str, ...]  
+  Low-quality page files used by MD@H clients.
   _[more info](https://github.com/Proxymiity/MangaDex.py/wiki/Servers)_
-<a name="Chapter.fallback_server"></a>
-- `fallback_server` str  
-  The URL of the fallback MD@H client.
-  _[more info](https://github.com/Proxymiity/MangaDex.py/wiki/Servers)_
-<a name="Chapter.server_status"></a>
-- `server_status` str  
-  The status of the MD@H network.
-  _[more info](https://github.com/Proxymiity/MangaDex.py/wiki/Servers)_
+<a name="Chapter.published_at"></a>
+- `published_at` str:datetime `YYYY-MM-DDTHH:MM:SS+00:00`  
+  The datetime this Chapter has been published at.
+<a name="Chapter.created_at"></a>
+- `created_at` str:datetime `YYYY-MM-DDTHH:MM:SS+00:00`  
+  The datetime this Chapter has been created at.
+<a name="Chapter.updated_at"></a>
+- `updated_at` str:datetime `YYYY-MM-DDTHH:MM:SS+00:00`  
+  The datetime this Chapter has been updated at.
+<a name="Chapter.parent_manga"></a>
+- `parent_manga` str  
+  The UUID of the parent Manga.
+<a name="Chapter.group"></a>
+- `group` Array[str, ...]  
+  UUID of groups that published this Chapter.
+<a name="Chapter.uploader"></a>
+- `uploader` str   
+  UUID of the user that uploaded this Chapter.
 
 Calls:
-<a name="Chapter.get_page"></a>
-- `get_page(page, fallback=False)`  
-  _Formats an URL pointing to an image._  
-  Returns: `str` containing the page URL  
+<a name="Chapter.get_md_network"></a>
+- `get_md_network(force_443=False)`  
+  _Gets a Network node to view/download this Chapter._  
+  Returns: [`NetworkChapter`](https://github.com/Proxymiity/MangaDex.py/wiki/Network#NetworkChapter)   
   Arguments:
-    - `page`: The requested page. 0 means the first, -1 the latest, and so on.
-    - `fallback`: Whether or not to use the [fallback server](https://github.com/Proxymiity/MangaDex.py/wiki/Chapter#Chapter.fallback_server)
-
-<a name="Chapter.format_url"></a>
-- `format_url(img, fallback=False)`  
-  _Formats an URL pointing to an image._  
-  Returns: `str` containing the page URL  
-  Arguments:
-    - `img`: The page's file name. _Filenames are available in the [`pages`](https://github.com/Proxymiity/MangaDex.py/wiki/Chapter#Chapter.pages) array_
-    - `fallback`: Whether or not to use the [fallback server](https://github.com/Proxymiity/MangaDex.py/wiki/Chapter#Chapter.fallback_server)
-
-<a name="Chapter.refresh"></a>
-- `refresh()`  
-  _Attempts to get a new server, fallback server and status._
-  Returns: `nothing`  
+    - `force_443`: Whether or not to use a server that exposes the standard HTTPS port. (This isn't needed unless you're in a controlled network environment)
