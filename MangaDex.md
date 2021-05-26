@@ -40,6 +40,17 @@ Arguments:
 
 ***
 
+<a name="MangaDex.login_token"></a>
+##### `login_token(token: str)`
+_Logs in to MangaDex using a refresh token._  
+
+Returns: `True` if successful.  
+Raises: `LoginError` if credentials are invalid, `APIError` if something went wrong.  
+Arguments:
+- `token`: A valid MangaDex refresh token.
+
+***
+
 <a name="MangaDex.logout"></a>
 ##### `logout()`
 _Resets the `MangaDex` object._  
@@ -48,8 +59,8 @@ Returns: Nothing
 
 ***
 
-<a name="MangaDex.refresh"></a>
-##### `refresh(token: str = None)`
+<a name="MangaDex.refresh_session"></a>
+##### `refresh_session(token: str = None)`
 _Refreshes the session using the refresh token._  
 
 Returns: `True` if successful.  
@@ -59,8 +70,17 @@ Arguments:
 
 ***
 
+<a name="MangaDex.check_session"></a>
+##### `check_session()`
+_Checks if the stored Authorization token is still valid._  
+
+Returns: `True` if the token is valid, `False` if it has expired  
+Raises: `APIError` if something went wrong.  
+
+***
+
 <a name="MangaDex.get_manga"></a>
-##### `get_manga(id_: str)`
+##### `get_manga(uuid: str)`
 _Gets a manga with the specified UUID._  
 
 Returns: [`Manga`](https://github.com/Proxymiity/MangaDex.py/wiki/Manga#Manga)  
@@ -69,12 +89,12 @@ Raises:
 - [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError) as a generic error (500s, ...)
 
 Arguments:
-- `id_`: The UUID of the Manga.
+- `uuid`: The UUID of the Manga.
 
 ***
 
 <a name="MangaDex.get_chapter"></a>
-##### `get_chapter(id_: str)`
+##### `get_chapter(uuid: str)`
 _Gets a chapter with the specified UUID._  
 
 Returns: [`Chapter`](https://github.com/Proxymiity/MangaDex.py/wiki/Chapter#Chapter)  
@@ -83,7 +103,7 @@ Raises:
 - [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError) as a generic error (500s, ...)
 
 Arguments:
-- `id_`: The UUID of the Chapter.
+- `uuid`: The UUID of the Chapter.
 
 ***
 
@@ -132,7 +152,7 @@ Arguments:
 ***
 
 <a name="MangaDex.get_cover"></a>
-##### `get_cover(id_: str)`
+##### `get_cover(uuid: str)`
 _Gets a cover with the specified UUID._  
 
 Returns: [`Cover`](https://github.com/Proxymiity/MangaDex.py/wiki/Cover#Cover)  
@@ -141,7 +161,7 @@ Raises:
 - [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError) as a generic error (500s, ...)
 
 Arguments:
-- `id_`: The UUID of the Cover.
+- `uuid`: The UUID of the Cover.
 
 ***
 
@@ -152,7 +172,7 @@ _Pulls a chapter from the MD@H Network. [more info](https://github.com/Proxymiit
 Returns: [`NetworkChapter`](https://github.com/Proxymiity/MangaDex.py/wiki/Network#NetworkChapter)  
 Raises: [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError)  
 Arguments:
-- `id_`: [Chapter](https://github.com/Proxymiity/MangaDex.py/wiki/Chapter#Chapter)
+- `ch`: [Chapter](https://github.com/Proxymiity/MangaDex.py/wiki/Chapter#Chapter)
 
 ***
 
@@ -172,7 +192,7 @@ Arguments:
 ***
 
 <a name="MangaDex.get_group"></a>
-##### `get_group(id_: str)`
+##### `get_group(uuid: str)`
 _Gets a group with the specified UUID._  
 
 Returns: [`Group`](https://github.com/Proxymiity/MangaDex.py/wiki/Group#Group)  
@@ -181,12 +201,12 @@ Raises:
 - [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError) as a generic error (500s, ...)
 
 Arguments:
-- `id_`: The UUID of the Group.
+- `uuid`: The UUID of the Group.
 
 ***
 
 <a name="MangaDex.get_user"></a>
-##### `get_user(id_: str = 'me')`
+##### `get_user(uuid: str = 'me')`
 _Gets an user with the specified UUID._  
 
 Returns: [`User`](https://github.com/Proxymiity/MangaDex.py/wiki/User#User)  
@@ -195,7 +215,7 @@ Raises:
 - [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError) as a generic error (500s, ...)
 
 Arguments:
-- `id_`: The UUID of the User. Leave empty to select the currently logged in user.
+- `uuid`: The UUID of the User. Leave empty to select the currently logged in user.
 
 ***
 
@@ -233,7 +253,7 @@ Arguments:
 ***
 
 <a name="MangaDex.get_author"></a>
-##### `get_author(id_: str)`
+##### `get_author(uuid: str)`
 _Gets an author/artist with the specified UUID._  
 Note: authors and artists are the same API-wise
 
@@ -243,7 +263,7 @@ Raises:
 - [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError) as a generic error (500s, ...)
 
 Arguments:
-- `id_`: The UUID of the Author.
+- `uuid`: The UUID of the Author.
 
 ***
 
@@ -288,7 +308,7 @@ Yields:
 - `code` int  
   The HTTP code returned by the request made to the API.
 <a name="APIError.data"></a>
-- `data` obj  
+- `data` dict(Response)/str  
   Data representing what happened with the API. Can be a dictionary.
 
 Underlying errors:
