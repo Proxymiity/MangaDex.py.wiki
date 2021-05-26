@@ -1,5 +1,4 @@
-### Documentation is updating!
-n/u: Not updated (v1)
+### Index
 
 - [Home](https://github.com/Proxymiity/MangaDex.py/wiki/Home)
 - Getting Started
@@ -18,5 +17,7 @@ n/u: Not updated (v1)
   - [User](https://github.com/Proxymiity/MangaDex.py/wiki/User)
 - Resources
   - [About Servers (md@h/pages)](https://github.com/Proxymiity/MangaDex.py/wiki/Servers)
+    - [Pulling](https://github.com/Proxymiity/MangaDex.py/wiki/Servers#how-to-download-from-mdh)
+    - [Reporting](https://github.com/Proxymiity/MangaDex.py/wiki/Servers#after-downloading-from-mdh---reporting)
 - Tools
   - [Downloader](https://github.com/Proxymiity/MangaDex.py/wiki/Downloader)
