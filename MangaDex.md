@@ -1,6 +1,27 @@
 <a name="MangaDex"></a>
 ### `MangaDexPy.MangaDex`
-Represents the MangaDex API Client.
+_Represents the MangaDex API Client._
+
+Yields:
+
+<a name="MangaDex.api"></a>
+- `api` str  
+  The URL of the MangaDex API.
+<a name="MangaDex.net_api"></a>
+- `net_api` str  
+  The URL of the MangaDex Network API.
+<a name="MangaDex.session"></a>
+- `session` [Requests.Session](https://docs.python-requests.org/en/master/user/advanced/#session-objects)  
+  The Session object used to store cookies and headers.
+<a name="MangaDex.login_success"></a>
+- `login_success` bool  
+  Whether or not login has succeeded.
+<a name="MangaDex.session_token"></a>
+- `session_token` str  
+  The Session token used by the MangaDex API to authenticate the user.
+<a name="MangaDex.refresh_token"></a>
+- `refresh_token` str  
+  The Refresh token used to regenerate a Session token after it has expired.
 
 ***
 
@@ -8,160 +29,258 @@ Represents the MangaDex API Client.
 ##### `login(username: str, password: str)`
 _Logs in to MangaDex using an username and a password.  
 You might need to verify your email address in order to use the API or certain API calls, so bear that in mind if it isn't verified.  
-Logging in isn't required, but you will have limited access to the API._  
+Logging in isn't required, but some features requires that you do.  
+Please note that the wrapper only sends credentials to MangaDex. Your credentials are never stored locally._  
 
 Returns: `True` if successful.  
-Raises: `LoginError` if failed.  
+Raises: `LoginError` if credentials are invalid, `APIError` if something went wrong.  
 Arguments:
-- `username`: Your MangaDex username
-- `password`: Your MangaDex password
+- `username`: Your MangaDex username.
+- `password`: Your MangaDex password.
 
 ***
 
 <a name="MangaDex.logout"></a>
 ##### `logout()`
-_Resets the current `MangaDex.session`. (Basically, this wipes cookies.)_  
+_Resets the `MangaDex` object._  
 
 Returns: Nothing
 
 ***
 
+<a name="MangaDex.refresh"></a>
+##### `refresh(token: str = None)`
+_Refreshes the session using the refresh token._  
+
+Returns: `True` if successful.  
+Raises: `LoginError` if token has expired, `APIError` if something went wrong.  
+Arguments:
+- `token`: The refresh token.
+
+***
+
 <a name="MangaDex.get_manga"></a>
-##### `get_manga(id_: int, full: bool = False)`
-_Gets a manga with the specified ID._  
+##### `get_manga(id_: str)`
+_Gets a manga with the specified UUID._  
 
 Returns: [`Manga`](https://github.com/Proxymiity/MangaDex.py/wiki/Manga#Manga)  
-Raises: [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError)  
+Raises:
+- [`NoContentError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#NoContentError) when the UUID didn't return anything (404)
+- [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError) as a generic error (500s, ...)
+
 Arguments:
-- `id_`: The ID of the Manga
-- `full`: Whether or not to populate [`Manga.chapters`](https://github.com/Proxymiity/MangaDex.py/wiki/Manga#Manga.chapters)
+- `id_`: The UUID of the Manga.
 
 ***
 
 <a name="MangaDex.get_chapter"></a>
-##### `get_chapter(id_: int, low_quality=False, mark_read=False)`
-_Gets a chapter with the specified ID._  
+##### `get_chapter(id_: str)`
+_Gets a chapter with the specified UUID._  
 
 Returns: [`Chapter`](https://github.com/Proxymiity/MangaDex.py/wiki/Chapter#Chapter)  
+Raises:
+- [`NoContentError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#NoContentError) when the UUID didn't return anything (404)
+- [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError) as a generic error (500s, ...)
+
+Arguments:
+- `id_`: The UUID of the Chapter.
+
+***
+
+<a name="MangaDex.get_chapters"></a>
+##### `get_chapters(ids: Array[str])`
+_Gets a chapter with the specified UUID._  
+
+Returns: Array[[`Chapter`](https://github.com/Proxymiity/MangaDex.py/wiki/Chapter#Chapter)]  
+Raises:
+- [`NoResultsError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#NoResultsError) when no objects were found (204)
+- [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError) as a generic error (500s, ...)
+
+Arguments:
+- `ids`: A list of Chapter UUIDs.
+
+***
+
+<a name="MangaDex.get_manga_chapters"></a>
+##### `get_manga_chapters(mg: Manga, params: dict = None)`
+_Gets all chapters associated with a specific Manga._  
+
+Returns: Array[[`Chapter`](https://github.com/Proxymiity/MangaDex.py/wiki/Chapter#Chapter)]  
+Raises:
+- [`NoResultsError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#NoResultsError) when no objects were found (204)
+- [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError) as a generic error (500s, ...)
+
+Arguments:
+- `mg`: [Manga](https://github.com/Proxymiity/MangaDex.py/wiki/Manga#Manga)
+- `params`: Custom dictionary of parameters to pass to the search utility.
+
+***
+
+<a name="MangaDex.get_manga_covers"></a>
+##### `get_manga_covers(mg: Manga, params: dict = None)`
+_Gets all covers associated with a specific Manga._  
+
+Returns: Array[[`Cover`](https://github.com/Proxymiity/MangaDex.py/wiki/Cover#Cover)]  
+Raises:
+- [`NoResultsError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#NoResultsError) when no objects were found (204)
+- [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError) as a generic error (500s, ...)
+
+Arguments:
+- `mg`: [Manga](https://github.com/Proxymiity/MangaDex.py/wiki/Manga#Manga)
+- `params`: Custom dictionary of parameters to pass to the search utility.
+
+***
+
+<a name="MangaDex.get_cover"></a>
+##### `get_cover(id_: str)`
+_Gets a cover with the specified UUID._  
+
+Returns: [`Cover`](https://github.com/Proxymiity/MangaDex.py/wiki/Cover#Cover)  
+Raises:
+- [`NoContentError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#NoContentError) when the UUID didn't return anything (404)
+- [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError) as a generic error (500s, ...)
+
+Arguments:
+- `id_`: The UUID of the Cover.
+
+***
+
+<a name="MangaDex.read_chapter"></a>
+##### `read_chapter(ch: Chapter, force_443: bool = False)`
+_Pulls a chapter from the MD@H Network. [more info](https://github.com/Proxymiity/MangaDex.py/wiki/Servers)_  
+
+Returns: [`NetworkChapter`](https://github.com/Proxymiity/MangaDex.py/wiki/Network#NetworkChapter)  
 Raises: [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError)  
 Arguments:
-- `id_`: The ID of the Chapter
-- `low_quality`: Whether or not to use low quality images in [`Chapter.pages`](https://github.com/Proxymiity/MangaDex.py/wiki/Chapter#Chapter.pages), default: False
-- `mark_read`: Whether or not to mark the chapter as read when executing
+- `id_`: [Chapter](https://github.com/Proxymiity/MangaDex.py/wiki/Chapter#Chapter)
+
+***
+
+<a name="MangaDex.network_report"></a>
+##### `network_report(url: str, success: bool, cache_header: bool, req_bytes: int, req_duration: int)`
+_Reports statistics for a chapter pulled from the MD@H Network. [more info](https://github.com/Proxymiity/MangaDex.py/wiki/Servers)_  
+
+Returns: `True` on success  
+Raises: [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError)  
+Arguments:
+- `url`: The full URL of the retrieved image.
+- `success`: Whether or not the image was retrieved successfully.
+- `cache_header`: Whether or not the X-Cache header returned HIT.
+- `req_bytes`: Bytes transferred during the request.
+- `req_duration`: The duration of the request.
 
 ***
 
 <a name="MangaDex.get_group"></a>
-##### `get_group(id_: int, full=False)`
-_Gets a group with the specified ID._  
+##### `get_group(id_: str)`
+_Gets a group with the specified UUID._  
 
 Returns: [`Group`](https://github.com/Proxymiity/MangaDex.py/wiki/Group#Group)  
-Raises: [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError)  
+Raises:
+- [`NoContentError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#NoContentError) when the UUID didn't return anything (404)
+- [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError) as a generic error (500s, ...)
+
 Arguments:
-- `id_`: The ID of the Group
-- `full`: Whether or not to populate [`Group.chapters_uploaded`](https://github.com/Proxymiity/MangaDex.py/wiki/Group#Group.chapters_uploaded) and [`Group.collabs`](https://github.com/Proxymiity/MangaDex.py/wiki/Group#Group.collabs)
+- `id_`: The UUID of the Group.
 
 ***
 
 <a name="MangaDex.get_user"></a>
-##### `get_user(id_: int = 0, full=False)`
-_Gets an user with the specified ID._  
+##### `get_user(id_: str = 'me')`
+_Gets an user with the specified UUID._  
 
 Returns: [`User`](https://github.com/Proxymiity/MangaDex.py/wiki/User#User)  
-Raises: [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError)  
+Raises:
+- [`NoContentError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#NoContentError) when the UUID didn't return anything (404)
+- [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError) as a generic error (500s, ...)
+
 Arguments:
-- `id_`: The ID of the User. Use `0` to select the User currently logged in.
-- `full`: Whether or not to populate [`User.chapters_uploaded`](https://github.com/Proxymiity/MangaDex.py/wiki/User#User.chapters_uploaded) and [`User.groups`](https://github.com/Proxymiity/MangaDex.py/wiki/User#User.groups)
-
-***
-
-<a name="MangaDex.get_user_settings"></a>
-##### `get_user_settings(id_: int = 0)`
-_Gets an user's settings with the specified ID.  
-Note: Permissions are enforced when using this call._  
-**You must be logged in to use this call.**  
-
-Returns: [`UserSettings`](https://github.com/Proxymiity/MangaDex.py/wiki/User#UserSettings)  
-Raises: [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError)  
-Arguments:
-- `id_`: The ID of the User. Use `0` to select the User currently logged in.
+- `id_`: The UUID of the User. Leave empty to select the currently logged in user.
 
 ***
 
 <a name="MangaDex.get_user_list"></a>
-##### `get_user_list(id_: int = 0, follow_type: int = 0, hentai_mode: int = 1)`
-_Gets an user's list with the specified ID.  
-Note: Permissions are enforced when using this call._  
+##### `get_user_list(limit: int = 100)`
+_Gets the current user's list._  
 **You must be logged in to use this call.**  
 
-Returns: Array[[`UserFollow`](https://github.com/Proxymiity/MangaDex.py/wiki/User#UserFollow), ...]  
-Raises: [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError)  
+Returns: Array[[`Manga`](https://github.com/Proxymiity/MangaDex.py/wiki/Manga#Manga), ...]  
+Raises:
+- [`NotLoggedInError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#NotLoggedInError) when no user is logged in (!=login_success)
+- [`NoResultsError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#NoResultsError) when no objects were found (204)
+- [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError) as a generic error (500s, ...)
+
 Arguments:
-- `id_`: The ID of the User. Use `0` to select the User currently logged in.
-- `follow_type`: The [type of follow](https://github.com/Proxymiity/MangaDex.py/wiki/Types#Follow-Type) to get. 0 shows the entire list, regardless of the manga follow type.
-- `hentai_mode`: The [hentai mode](https://github.com/Proxymiity/MangaDex.py/wiki/Types#Hentai-Mode) used to filter results.
+- `limit`: How much Mangas to retrieve. Note that each multiple of 100 will make a new request to the API, bear that in mind when it comes to ratelimiting.
 
 ***
 
 <a name="MangaDex.get_user_updates"></a>
-##### `get_user_updates(id_: int = 0, follow_type: int = 0, hentai_mode: int = 1, delayed=False, include_blocked=False)`
-_Gets an user's manga feed with the specified ID.  
-Note: Permissions are enforced when using this call._  
+##### `get_user_updates(limit: int = 100, params: dict = None)`
+_Gets the current user's manga feed._  
 **You must be logged in to use this call.**  
 
-Returns: Array[[`UserUpdate`](https://github.com/Proxymiity/MangaDex.py/wiki/User#UserUpdate), ...]  
-Raises: [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError)  
+Returns: Array[[`Chapter`](https://github.com/Proxymiity/MangaDex.py/wiki/Chapter#Chapter), ...]  
+Raises:
+- [`NotLoggedInError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#NotLoggedInError) when no user is logged in (!=login_success)
+- [`NoResultsError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#NoResultsError) when no objects were found (204)
+- [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError) as a generic error (500s, ...)
+
 Arguments:
-- `id_`: The ID of the User. Use `0` to select the User currently logged in.
-- `follow_type`: The [type of follow](https://github.com/Proxymiity/MangaDex.py/wiki/Types#Follow-Type) to get. 0 shows the entire list, regardless of the manga follow type.
-- `hentai_mode`: The [hentai mode](https://github.com/Proxymiity/MangaDex.py/wiki/Types#Hentai-Mode) used to filter results.
-- `delayed`: Include delayed chapters.
-- `include_blocked`: Include groups blocked by user.
+- `limit`: How much Chapters to retrieve. Note that each multiple of 100 will make a new request to the API, bear that in mind when it comes to ratelimiting.
+- `params`: Custom dictionary of parameters to pass to the search utility.
 
 ***
 
-<a name="MangaDex.get_user_ratings"></a>
-##### `get_user_ratings(id_: int = 0)`
-_Gets an user's ratings with the specified ID.  
-Note: Permissions are enforced when using this call._  
-**You must be logged in to use this call.**  
+<a name="MangaDex.get_author"></a>
+##### `get_author(id_: str)`
+_Gets an author/artist with the specified UUID._  
+Note: authors and artists are the same API-wise
 
-Returns: Dict{manga_id: rating, ...}  
-Raises: [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError)  
+Returns: [`Author`](https://github.com/Proxymiity/MangaDex.py/wiki/Author#Author)  
+Raises:
+- [`NoContentError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#NoContentError) when the UUID didn't return anything (404)
+- [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError) as a generic error (500s, ...)
+
 Arguments:
-- `id_`: The ID of the User. Use `0` to select the User currently logged in.
+- `id_`: The UUID of the Author.
 
 ***
 
-<a name="MangaDex.get_user_"></a>
-##### `get_user_manga(id_: int, uid: int = 0)`
-_Gets an user's manga from their list._  
-**You must be logged in to use this call.**  
+<a name="MangaDex.transform_ids"></a>
+##### `transform_ids(obj: str, content: Array[str])`
+_Transforms legacy IDs to UUIDs._  
 
-Returns: [`UserFollow`](https://github.com/Proxymiity/MangaDex.py/wiki/User#UserFollow)  
+Returns: Array{int: str, ...}  
 Raises: [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError)  
 Arguments:
-- `id_`: The ID of the Manga.
-- `uid`: The ID of the User. Use `0` to select the User currently logged in.
+- `obj`: What to convert (can be either 'manga', 'chapter', 'group', 'tag').
+- `content`: An array of legay IDs.
 
 ***
 
-<a name="MangaDex.set_user_markers"></a>
-##### `set_user_markers(mangas: list, read: bool, _id: int = 0)`
-_Sets chapters read or unread. The user must have the manga in its MDList._  
-**You must be logged in to use this call.**  
+<a name="MangaDex.search"></a>
+##### `search(obj: str, params: dict, limit: int = 100)`
+_Searches an object through the API._  
 
-Returns: `True` if successful.  
-Raises: [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError)  
+Returns: Array[Object]  
+Raises:
+- [`NoResultsError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#NoResultsError) when no objects were found (204)
+- [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError) as a generic error (500s, ...)
+
 Arguments:
-- `mangas`: A list with the IDs of the mangas you want to set.
-- `read`: True means set mangas as read, False means set them as unread.
-- `id_`: The ID of the User. Use `0` to select the User currently logged in.
+- `obj`: Object to search (can be either 'manga', 'chapter', 'group', 'author', 'cover').
+- `params`: Parameters to pass to the search utility.
+- `limit`: How much objects to retrieve. Note that each multiple of 100 will make a new request to the API, bear that in mind when it comes to ratelimiting.
 
 ***
+
+<a name="MDException"></a>
+### `MangaDexPy.MDException`
+Base class for exceptions.
 
 <a name="APIError"></a>
-### `MangaDexPy.APIError`
+### `MangaDexPy.APIError -> MDException`
 Represents an API Error.
 
 Yields:
@@ -169,5 +288,22 @@ Yields:
 - `code` int  
   The HTTP code returned by the request made to the API.
 <a name="APIError.data"></a>
-- `data` Dict{"code": int, "status": str, "message": str}  
-  The JSON data of what happened, if not a `5xx` error.
+- `data` obj  
+  Data representing what happened with the API. Can be a dictionary.
+
+Underlying errors:
+  <a name="NoContentError"></a>
+- ### `MangaDexPy.NoContentError -> APIError`
+  Represents a 404 NOT FOUND status returned by the API.
+
+  <a name="LoginError"></a>
+- ### `MangaDexPy.LoginError -> APIError`
+  'Logging in failed'-type error.
+
+<a name="NotLoggedInError"></a>
+### `MangaDexPy.NotLoggedInError -> MDException`
+'Logging in failed'-type error.
+
+<a name="NoResultsError"></a>
+### `MangaDexPy.NoResultsError -> MDException`
+A search request returned nothing.
