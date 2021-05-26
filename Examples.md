@@ -8,65 +8,63 @@ cli = MangaDexPy.MangaDex()
 
 ### Get all covers for a Manga
 ````python
-def get_covers_for(manga_id: int):
-    # Asking the API about that manga with id manga_id
+def get_covers_for(manga_id: str):
+    # Asking the API about that manga with uuid 'manga_id'
     manga = cli.get_manga(manga_id)
     # Printing a message with manga.title, the Manga's title
     print("Getting covers for " + manga.title)
-    # Printing a message with manga.cover, the Main cover for that manga
-    print("Main cover URL: " + manga.cover)
-    # Call manga.get_covers(), which returns an Array of Dicts that we iterate over
+    # Call manga.get_covers(), which returns an Array of Covers that we iterate over
     for cover in manga.get_covers():
-        # Getting the "volume" and "url" properties of this Dict
-        print("Volume " + str(cover["volume"]) + "'s cover: " + cover["url"])
+        # Getting the "volume" and "url" properties of the Cover object
+        # Note that some covers can have a None volume, hence the 'cover.volume or unknown'
+        print("Volume " + (cover.volume or 'unknown') + "'s cover: " + cover.url)
 ````
 
 ````
->>> get_covers_for(1)
-Getting covers for Tower of God
-Main cover URL: https://mangadex.org/images/manga/1.jpg
-Volume 1's cover: https://mangadex.org/images/covers/1v1.jpg
-Volume 2's cover: https://mangadex.org/images/covers/1v2.jpg
-Volume 3's cover: https://mangadex.org/images/covers/1v3.jpg
-Volume 4's cover: https://mangadex.org/images/covers/1v4.jpg
+>>> get_covers_for('b9797c5b-642e-44d9-ac40-8b31b9ae110a')
+Getting covers for Tsuki ga Kirei Desu ne
+Volume 0's cover: https://uploads.mangadex.org/covers/b9797c5b-642e-44d9-ac40-8b31b9ae110a/332283bb-33d2-4191-8867-f9c8b6c5f893.jpg
+Volume 3's cover: https://uploads.mangadex.org/covers/b9797c5b-642e-44d9-ac40-8b31b9ae110a/a11f5e5a-38d2-4b33-a804-cb06a3e76417.jpg
+Volume 5's cover: https://uploads.mangadex.org/covers/b9797c5b-642e-44d9-ac40-8b31b9ae110a/3c6d9a92-a2f2-4b86-bf6e-7e0a853c42a6.jpg
+Volume 2's cover: https://uploads.mangadex.org/covers/b9797c5b-642e-44d9-ac40-8b31b9ae110a/97edd6a2-a45a-49fa-a5f8-3e0528ee815f.jpg
+Volume 4's cover: https://uploads.mangadex.org/covers/b9797c5b-642e-44d9-ac40-8b31b9ae110a/8d8b52af-66eb-41cc-bb95-0b07e5fbc303.jpg
+Volume 6's cover: https://uploads.mangadex.org/covers/b9797c5b-642e-44d9-ac40-8b31b9ae110a/025f4e2f-cac3-4a0a-813f-fa4c7f0a2399.jpg
+Volume 1's cover: https://uploads.mangadex.org/covers/b9797c5b-642e-44d9-ac40-8b31b9ae110a/1aaa241a-7434-488e-983c-4d62ed6a05e9.jpg
 ````
 
 ***
 
-### Get all dropped mangas that are not hentai for an user
+### Download a Manga's latest Chapter
 ````python
-def get_dropped_for_user(user_id: int):
-    # Asking the API about Safe For Work mangas that are dropped
-    user = cli.get_user(user_id)
-    dropped_list = cli.get_user_list(user_id, follow_type=5, hentai_mode=0)
-    # Printing a message with user.username, the User's username and the number of dropped mangas
-    # The number of items in dropped_list, or a list with zero items (zero)
-    print(user.username + "'s dropped mangas - " + str(len(dropped_list or [])) + " dropped mangas")
-    # Testing if this user has dropped manga
-    if not dropped_list:
-        print("--- No dropped mangas ---")
-    else:
-        # Iterate over the mangas in the list
-        for manga in dropped_list:
-            # For each manga, show its title, volume and chapter. If the user has rated this manga, show its rating.
-            # Else, show "?"
-            print(manga.title + " dropped at Vol." + manga.user_volume + " Chap." + manga.user_chapter + "\n" +
-                  user.username + " rated it " + (manga.user_rating or "?") + "/10.")
-````
-
-````
->>> get_dropped_for_user(2)
-Holo's dropped mangas - 2 dropped mangas
-Boku no Hero Academia dropped at Vol.0 Chap.98
-Holo rated it ?/10.
-Pop Team Epic dropped at Vol.0 Chap.0
-Holo rated it ?/10.
->>> get_dropped_for_user(3)
-ixlone's dropped mangas - 0 dropped mangas
---- No dropped mangas ---
+# Importing the downloader tool
+from MangaDexPy import downloader
+def download_latest_chapter(manga_id: str):
+    # Asking the API about that manga with uuid 'manga_id'
+    manga = cli.get_manga(manga_id)
+    # Getting chapters for that manga
+    chapters = manga.get_chapters()
+    # Getting the latest item in the list into a variable
+    latest_chapter = chapters[-1]
+    # Telling the downloader to download in a folder
+    # Note that you need to escape backslashes in Python
+    downloader.dl_chapter(chapter, "C:\\Users\\Proxy\\Downloads\\Manga")
 ````
 
 ***
 
 ### Error management (404s, etc.)
-This is coming with v1.0.2
+````python
+def check_untrusted_user_input(chapter_id: str):
+    # Getting a chapter via the API
+    try
+      chapter = cli.get_chapter(chapter_id)
+      # The chapter exists: no error is raised
+      print("This chapter exists!")
+    except MangaDexPy.NoContentError:
+      # API returned a 404 Not Found, therefore the wrapper will return a NoContentError
+      print("This chapter doesn't exist.")
+    except MangaDexPy.APIError as e:
+      # API returned something that wasn't expected, the wrapper will return an APIError
+      print("Something weird happened with the API.")
+      print("Status code is: " + str(e.status))
+````
