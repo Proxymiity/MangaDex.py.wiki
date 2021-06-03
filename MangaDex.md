@@ -22,6 +22,9 @@ Yields:
 <a name="MangaDex.refresh_token"></a>
 - `refresh_token` str  
   The Refresh token used to regenerate a Session token after it has expired.
+<a name="MangaDex.rate_limit"></a>
+- `rate_limit` float  
+  The rate limit to apply to for loops. 0.2 means a request every 0.2 seconds, meaning 5 rqps. 0.25 is the default to stay safe.
 
 ***
 
