@@ -304,8 +304,8 @@ Base class for exceptions.
 Represents an API Error.
 
 Yields:
-<a name="APIError.code"></a>
-- `code` int  
+<a name="APIError.status"></a>
+- `status` int  
   The HTTP code returned by the request made to the API.
 <a name="APIError.data"></a>
 - `data` dict(Response)/str  
