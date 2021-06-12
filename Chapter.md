@@ -39,14 +39,17 @@ Yields:
 - `updated_at` str:datetime `YYYY-MM-DDTHH:MM:SS+00:00`  
   The datetime this Chapter has been updated at.
 <a name="Chapter.parent_manga"></a>
-- `parent_manga` str  
+- `parent_manga` str|[`Manga`](https://github.com/Proxymiity/MangaDex.py/wiki/Manga#Manga)  
   The UUID of the parent Manga.
+  Will return a Manga object if the previous api call included 'manga'
 <a name="Chapter.group"></a>
-- `group` Array[str, ...]  
+- `group` Array[str, ...]|Array[[`Group`](https://github.com/Proxymiity/MangaDex.py/wiki/Group#Group)]  
   UUID of groups that published this Chapter.
+  Will return an array of Group objects if the previous call included 'scanlation_group'
 <a name="Chapter.uploader"></a>
-- `uploader` str   
+- `uploader` str|[`User`](https://github.com/Proxymiity/MangaDex.py/wiki/User#User)  
   UUID of the user that uploaded this Chapter.
+  Will return an User object if the previous api call included 'user'
 
 Calls:
 <a name="Chapter.get_md_network"></a>

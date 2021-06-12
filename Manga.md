@@ -52,14 +52,17 @@ Yields:
 - `updated_at` str:datetime `YYYY-MM-DDTHH:MM:SS+00:00`  
   The datetime this Manga has been updated at.
 <a name="Manga.author"></a>
-- `author` Array[str, ...]  
+- `author` Array[str, ...]|Array[[`Author`](https://github.com/Proxymiity/MangaDex.py/wiki/Author#Author)]  
   A list of UUIDs of Authors for this Manga.
+  Will return an array of Author objects if the previous call included 'author'
 <a name="Manga.artist"></a>
-- `artist` Array[str, ...]  
+- `artist` Array[str, ...]|Array[[`Author`](https://github.com/Proxymiity/MangaDex.py/wiki/Author#Author)]  
   A list of UUIDs of Artists for this Manga.
+  Will return an array of Author objects if the previous call included 'artist'
 <a name="Manga.cover"></a>
-- `cover` str  
+- `cover` str|[`Cover`](https://github.com/Proxymiity/MangaDex.py/wiki/Cover#Cover)  
   The UUID of the latest cover for this Manga.
+  Will return a Cover object if the previous call included 'cover_art'
 
 Calls:
 <a name="Manga.get_chapters"></a>

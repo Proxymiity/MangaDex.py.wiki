@@ -83,7 +83,7 @@ Raises: `APIError` if something went wrong.
 ***
 
 <a name="MangaDex.get_manga"></a>
-##### `get_manga(uuid: str)`
+##### `get_manga(uuid: str, includes: list = None)`
 _Gets a manga with the specified UUID._  
 
 Returns: [`Manga`](https://github.com/Proxymiity/MangaDex.py/wiki/Manga#Manga)  
@@ -93,11 +93,12 @@ Raises:
 
 Arguments:
 - `uuid`: The UUID of the Manga.
+- `includes`: Relationships to populate (e.g. ['author', 'artist'] will give direct reference for Author and Artist in the Manga object)
 
 ***
 
 <a name="MangaDex.get_chapter"></a>
-##### `get_chapter(uuid: str)`
+##### `get_chapter(uuid: str, includes: list = None)`
 _Gets a chapter with the specified UUID._  
 
 Returns: [`Chapter`](https://github.com/Proxymiity/MangaDex.py/wiki/Chapter#Chapter)  
@@ -107,11 +108,12 @@ Raises:
 
 Arguments:
 - `uuid`: The UUID of the Chapter.
+- `includes`: Relationships to populate (e.g. ['scanlation_group', 'user'] will give direct reference for Group and User in the Chapter object)
 
 ***
 
 <a name="MangaDex.get_chapters"></a>
-##### `get_chapters(ids: Array[str])`
+##### `get_chapters(ids: Array[str], includes: list = None)`
 _Gets a chapter with the specified UUID._  
 
 Returns: Array[[`Chapter`](https://github.com/Proxymiity/MangaDex.py/wiki/Chapter#Chapter)]  
@@ -121,11 +123,12 @@ Raises:
 
 Arguments:
 - `ids`: A list of Chapter UUIDs.
+- `includes`: Relationships to populate (e.g. ['scanlation_group', 'user'] will give direct reference for Group and User in Chapters objects)
 
 ***
 
 <a name="MangaDex.get_manga_chapters"></a>
-##### `get_manga_chapters(mg: Manga, params: dict = None)`
+##### `get_manga_chapters(mg: Manga, params: dict = None, includes: list = None)`
 _Gets all chapters associated with a specific Manga._  
 
 Returns: Array[[`Chapter`](https://github.com/Proxymiity/MangaDex.py/wiki/Chapter#Chapter)]  
@@ -136,6 +139,7 @@ Raises:
 Arguments:
 - `mg`: [Manga](https://github.com/Proxymiity/MangaDex.py/wiki/Manga#Manga)
 - `params`: Custom dictionary of parameters to pass to the search utility.
+- `includes`: Relationships to populate (e.g. ['scanlation_group', 'user'] will give direct reference for Group and User in Chapters objects)
 
 ***
 
@@ -292,7 +296,7 @@ Raises:
 - [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError) as a generic error (500s, ...)
 
 Arguments:
-- `obj`: Object to search (can be either 'manga', 'chapter', 'group', 'author', 'cover').
+- `obj`: Object to search (can be either 'manga', 'chapter', 'group', 'author', 'cover', 'user').
 - `params`: Parameters to pass to the search utility.
 - `limit`: How much objects to retrieve. Note that each multiple of 100 will make a new request to the API, bear that in mind when it comes to ratelimiting.
 
