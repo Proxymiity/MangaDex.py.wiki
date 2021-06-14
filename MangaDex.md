@@ -274,6 +274,12 @@ Arguments:
 
 ***
 
+<a name="MangaDex.get_artist"></a>
+##### `get_artist(uuid: str)`
+_Alias for get_author() above._
+
+***
+
 <a name="MangaDex.transform_ids"></a>
 ##### `transform_ids(obj: str, content: Array[str])`
 _Transforms legacy IDs to UUIDs._  
