@@ -180,6 +180,7 @@ Returns: [`NetworkChapter`](https://github.com/Proxymiity/MangaDex.py/wiki/Netwo
 Raises: [`APIError`](https://github.com/Proxymiity/MangaDex.py/wiki/MangaDex#APIError)  
 Arguments:
 - `ch`: [Chapter](https://github.com/Proxymiity/MangaDex.py/wiki/Chapter#Chapter)
+- `force_443`: Forces the backend to get a node with the standard HTTPS port
 
 ***
 
@@ -199,7 +200,7 @@ Arguments:
 ***
 
 <a name="MangaDex.get_group"></a>
-##### `get_group(uuid: str)`
+##### `get_group(uuid: str, includes: list = None)`
 _Gets a group with the specified UUID._  
 
 Returns: [`Group`](https://github.com/Proxymiity/MangaDex.py/wiki/Group#Group)  
@@ -209,6 +210,7 @@ Raises:
 
 Arguments:
 - `uuid`: The UUID of the Group.
+- `includes`: Relationships to populate (e.g. ['scanlation_group', 'user'] will give direct reference for Group and User in Chapters objects)
 
 ***
 

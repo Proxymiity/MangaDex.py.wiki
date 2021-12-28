@@ -18,17 +18,6 @@ Yields:
 <a name="Chapter.language"></a>
 - `language` str  
   The language of this Chapter.
-<a name="Chapter.hash"></a>
-- `hash` str  
-  The hash of the Chapter.
-<a name="Chapter.pages"></a>
-- `pages` Array[str, ...]  
-  Page files used by MD@H clients.
-  _[more info](https://github.com/Proxymiity/MangaDex.py/wiki/Servers)_
-<a name="Chapter.pages_redux"></a>
-- `pages_redux` Array[str, ...]  
-  Low-quality page files used by MD@H clients.
-  _[more info](https://github.com/Proxymiity/MangaDex.py/wiki/Servers)_
 <a name="Chapter.published_at"></a>
 - `published_at` str:datetime `YYYY-MM-DDTHH:MM:SS+00:00`  
   The datetime this Chapter has been published at.

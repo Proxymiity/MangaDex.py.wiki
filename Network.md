@@ -12,13 +12,24 @@ Yields:
 <a name="NetworkChapter.node_url"></a>
 - `node_url` str  
   The base URL for this server.
+<a name="NetworkChapter.hash"></a>
+- `hash` str  
+  The hash of the Chapter.
+<a name="NetworkChapter.files"></a>
+- `files` Array[str, ...]  
+  File names used by MD@H clients.
+  _[more info](https://github.com/Proxymiity/MangaDex.py/wiki/Servers)_
+<a name="NetworkChapter.files_redux"></a>
+- `files_redux` Array[str, ...]  
+  File names for low-quality pages used by MD@H clients.
+  _[more info](https://github.com/Proxymiity/MangaDex.py/wiki/Servers)_
 <a name="NetworkChapter.pages"></a>
 - `pages` Array[str, ...]  
-  Page URLs.
+  Pre-constructed URLs for pages.
   _[more info](https://github.com/Proxymiity/MangaDex.py/wiki/Servers)_
 <a name="NetworkChapter.pages_redux"></a>
 - `pages_redux` Array[str, ...]  
-  Low-quality page URLs.
+  Pre-constructed URLs for low-quality pages.
   _[more info](https://github.com/Proxymiity/MangaDex.py/wiki/Servers)_
 
 Calls:
