@@ -7,8 +7,8 @@ Yields:
 - `id` str  
   The ID of the Author.
 <a name="Author.username"></a>
-- `username` str  
-  The username of the Author.
+- `name` str  
+  The name of the Author.
 <a name="Author.image"></a>
 - `image` str  
   The link to the image of the Author.
